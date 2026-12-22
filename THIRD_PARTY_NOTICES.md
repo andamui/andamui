@@ -5,7 +5,7 @@ andamui includes code from the projects below. Each one keeps its own license.
 ## shadcn/ui
 
 - Source: https://github.com/shadcn-ui/ui
-- Files: `registry/new-york/ui/` and `lib/utils.ts`
+- Files: `app/globals.css` and `lib/utils.ts`
 
 ```text
 MIT License

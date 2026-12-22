@@ -3,15 +3,9 @@
 // Primitives are discovered through `aliases.ui` in components.json.
 import { plugin as shadcn } from "@shadcn/lint"
 import tsParser from "@typescript-eslint/parser"
-import { defineConfig, globalIgnores } from "eslint/config"
+import { defineConfig } from "eslint/config"
 
 export default defineConfig([
-  // Template demo items. Remove this list together with the items.
-  globalIgnores([
-    "registry/new-york/blocks/complex-component/**",
-    "registry/new-york/blocks/example-form/**",
-    "registry/new-york/blocks/example-with-css/**",
-  ]),
   {
     files: ["registry/**/*.{ts,tsx}"],
     languageOptions: {
