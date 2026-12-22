@@ -35,6 +35,7 @@
       "type": "registry:component",
       "title": "Complex Component",
       "description": "A complex component showing hooks, libs and components.",
+      "dependencies": ["zod"],
       "registryDependencies": ["card"],
       "files": [
         {
