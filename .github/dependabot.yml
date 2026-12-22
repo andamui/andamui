@@ -1,0 +1,25 @@
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Prefixes keep the titles valid for the pr-title check.
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+    # Major versions arrive in their own pull requests.
+    groups:
+      npm:
+        patterns: ["*"]
+        update-types: [minor, patch]
