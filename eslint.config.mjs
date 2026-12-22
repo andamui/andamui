@@ -1,19 +1,29 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import js from "@eslint/js"
+import { defineConfig, globalIgnores } from "eslint/config"
+import jsxA11y from "eslint-plugin-jsx-a11y"
+import reactHooks from "eslint-plugin-react-hooks"
+import globals from "globals"
+import tseslint from "typescript-eslint"
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-const eslintConfig = [
+export default defineConfig([
+  globalIgnores(["dist/", "public/r/"]),
   {
-    ignores: [".next/**", "node_modules/**", "public/r/**", "next-env.d.ts"],
+    files: ["**/*.{ts,tsx,mts}"],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      jsxA11y.flatConfigs.recommended,
+    ],
   },
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    files: ["app/**", "registry/**"],
+    languageOptions: { globals: globals.browser },
+  },
+  {
+    files: ["scripts/**"],
+    languageOptions: { globals: globals.node },
+  },
   {
     // The core is framework-agnostic: plain TypeScript, free of React imports.
     files: ["registry/**/*-core.{ts,tsx}"],
@@ -32,6 +42,4 @@ const eslintConfig = [
       ],
     },
   },
-];
-
-export default eslintConfig;
+])
