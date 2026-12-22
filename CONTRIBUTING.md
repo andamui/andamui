@@ -44,6 +44,7 @@ pnpm registry:install
   // SPDX-License-Identifier: Apache-2.0
   ```
 
+- An item refers to another item of this registry as `@andamui/<item>` in `registryDependencies`, so that both install at the same version.
 - Implementations are original work, written from the specification of the standard. If you include third-party code, say so in the pull request, keep its license notice, and add it to [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Pull requests
@@ -52,6 +53,18 @@ pnpm registry:install
 - Write the title in English as a [Conventional Commit](https://www.conventionalcommits.org), with the registry item as the scope when one applies: `<type>(<item>): <description>`.
 - Pull requests are squashed. The title becomes the commit message on `main`.
 - With your first pull request, add yourself to the end of [AUTHORS](AUTHORS).
+
+## Releases
+
+The whole registry shares one version, which follows [Semantic Versioning](https://semver.org). Pull request titles decide the next one:
+
+- `fix` raises the patch version.
+- `feat` raises the minor version.
+- A `!` before the colon marks a breaking change and raises the major version. Before `1.0.0` it raises the minor version.
+
+A change is breaking when it renames or removes an item, a file, an export, a prop or an `i18n` key.
+
+A release pull request stays open with the next version and its changelog, built from those titles. Merging it publishes the release. Published versions are final, and every correction ships as a new version.
 
 ## Sign your commits
 
