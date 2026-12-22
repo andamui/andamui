@@ -6,6 +6,8 @@ import ts from "typescript"
 const ROOT = path.resolve(import.meta.dirname, "..")
 const OUTPUT = path.join(ROOT, "public/r")
 
+const NAMESPACE = "@andamui/"
+
 // Packages that every consumer project already has.
 const FRAMEWORK_PACKAGES = new Set(["react", "react-dom"])
 
@@ -117,6 +119,24 @@ function checkImport(
   return `imports "${name}", which is missing from the item's dependencies`
 }
 
+/**
+ * Items of this registry are referenced through its namespace. The consumer's
+ * components.json resolves the namespace, so a pinned version covers them too.
+ */
+function checkRegistryDependency(dependency: string): string | undefined {
+  if (dependency.startsWith(NAMESPACE)) {
+    return names.includes(dependency.slice(NAMESPACE.length))
+      ? undefined
+      : `depends on "${dependency}", which is not in the registry`
+  }
+  if (names.includes(dependency)) {
+    return `depends on "${dependency}". Write "${NAMESPACE}${dependency}".`
+  }
+  // A plain name is an item of shadcn/ui.
+  if (/^[a-z0-9-]+$/.test(dependency)) return
+  return `depends on "${dependency}". Use an item of shadcn/ui or of this registry.`
+}
+
 function verifyItem(name: string): void {
   const file = `${name}.json`
   const item = readJson(file)
@@ -137,7 +157,10 @@ function verifyItem(name: string): void {
     return []
   }
   const dependencies = new Set(list("dependencies").map(packageName))
-  list("registryDependencies")
+  for (const dependency of list("registryDependencies")) {
+    const problem = checkRegistryDependency(dependency)
+    if (problem) report(problem)
+  }
 
   const files = item.files
   if (!Array.isArray(files) || files.length === 0) {
