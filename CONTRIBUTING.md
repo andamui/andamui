@@ -1,4 +1,4 @@
-# Contributing to andamui
+# Contributing to Andamui
 
 Open an issue before you start a new component, a new feature, or support for another standard, so that the design is agreed first. Small fixes can go straight to a pull request.
 
@@ -36,11 +36,11 @@ pnpm registry:install
 - Files that end in `-core` hold framework-agnostic logic. They contain no React imports.
 - Files that end in `-demo.tsx` show a component in the development app, through their default export. They stay out of `registry.json`.
 - User-facing strings have English defaults and can be overridden through the `i18n` prop.
-- "Extension" refers to the extension mechanism of a standard. "Feature" refers to andamui code that plugs into a component.
+- "Extension" refers to the extension mechanism of a standard. "Feature" refers to Andamui code that plugs into a component.
 - Every new source file under `registry/` starts with this header, with the current year:
 
   ```ts
-  // Copyright 2026 The andamui Authors
+  // Copyright 2026 The Andamui Authors
   // SPDX-License-Identifier: Apache-2.0
   ```
 

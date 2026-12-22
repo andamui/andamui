@@ -1,6 +1,6 @@
 # Third-party notices
 
-andamui includes code from the projects below. Each one keeps its own license.
+Andamui includes code from the projects below. Each one keeps its own license.
 
 ## shadcn/ui
 
